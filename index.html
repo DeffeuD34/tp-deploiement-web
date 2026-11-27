@@ -1,0 +1,608 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Mboa Travel, découvrez le Cameroun et réservez votre prochaine escapade.">
+  <title>Mboa Travel | Explorez autrement</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --navy: #142c36;
+      --green: #168779;
+      --gold: #e6ad62;
+      --cream: #fbf9f4;
+      --text: #53636a;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--cream);
+      color: var(--navy);
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      width: min(1120px, 90%);
+      margin: auto;
+    }
+
+    header {
+      background: white;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      box-shadow: 0 2px 16px rgba(0,0,0,.06);
+    }
+
+    .navbar {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .logo {
+      font-size: 23px;
+      font-weight: 800;
+      letter-spacing: -1px;
+    }
+
+    .logo span {
+      color: var(--green);
+    }
+
+    nav {
+      display: flex;
+      gap: 27px;
+      align-items: center;
+      color: var(--text);
+      font-size: 14px;
+    }
+
+    nav a:hover {
+      color: var(--green);
+    }
+
+    .nav-button, .button {
+      background: var(--green);
+      color: white;
+      border: 0;
+      padding: 13px 21px;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-block;
+    }
+
+    .nav-button:hover, .button:hover {
+      background: #106f64;
+    }
+
+    .hero {
+      min-height: 560px;
+      display: flex;
+      align-items: center;
+      color: white;
+      background:
+        linear-gradient(90deg, rgba(9,31,39,.85), rgba(9,31,39,.25)),
+        url("https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=2000&q=85")
+        center/cover no-repeat;
+    }
+
+    .hero-content {
+      max-width: 690px;
+      padding: 85px 0 115px;
+    }
+
+    .eyebrow {
+      color: var(--gold);
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-size: 12px;
+    }
+
+    .hero h1 {
+      font-size: clamp(38px, 6vw, 64px);
+      line-height: 1.08;
+      margin: 20px 0;
+    }
+
+    .hero p {
+      max-width: 530px;
+      color: #e8eeee;
+      font-size: 17px;
+      margin-bottom: 28px;
+    }
+
+    .hero .button {
+      background: var(--gold);
+      color: var(--navy);
+    }
+
+    .booking-section {
+      margin-top: -65px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .booking-card {
+      background: white;
+      border-radius: 15px;
+      padding: 28px;
+      box-shadow: 0 15px 45px rgba(16,44,54,.13);
+    }
+
+    .booking-card h2 {
+      font-size: 21px;
+      margin-bottom: 20px;
+    }
+
+    .booking-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1fr auto;
+      gap: 13px;
+      align-items: end;
+    }
+
+    label {
+      display: block;
+      color: var(--text);
+      font-size: 12px;
+      font-weight: bold;
+      margin-bottom: 7px;
+    }
+
+    input, select {
+      width: 100%;
+      min-width: 0;
+      height: 46px;
+      border: 1px solid #dce3e3;
+      border-radius: 7px;
+      padding: 0 11px;
+      background: white;
+      color: var(--navy);
+      font: inherit;
+      font-size: 13px;
+    }
+
+    input:focus, select:focus {
+      outline: 2px solid #a5d8d0;
+      border-color: var(--green);
+    }
+
+    .booking-grid .button {
+      height: 46px;
+      white-space: nowrap;
+    }
+
+    .section {
+      padding: 90px 0;
+    }
+
+    .section-heading {
+      text-align: center;
+      margin-bottom: 38px;
+    }
+
+    .section-heading h2 {
+      font-size: 34px;
+      margin: 8px 0;
+    }
+
+    .section-heading p {
+      color: var(--text);
+    }
+
+    .destinations {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .destination-card {
+      background: white;
+      border-radius: 13px;
+      overflow: hidden;
+      box-shadow: 0 5px 22px rgba(0,0,0,.06);
+      transition: transform .2s;
+    }
+
+    .destination-card:hover {
+      transform: translateY(-6px);
+    }
+
+    .destination-card img {
+      width: 100%;
+      height: 225px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .card-content {
+      padding: 21px;
+    }
+
+    .card-content h3 {
+      font-size: 21px;
+      margin-bottom: 6px;
+    }
+
+    .card-content p {
+      color: var(--text);
+      font-size: 14px;
+      margin-bottom: 17px;
+    }
+
+    .card-link {
+      color: var(--green);
+      font-weight: bold;
+      font-size: 14px;
+      cursor: pointer;
+      background: none;
+      border: none;
+    }
+
+    .why {
+      background: #edf4f1;
+    }
+
+    .benefits {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 25px;
+      text-align: center;
+    }
+
+    .benefit {
+      padding: 25px;
+    }
+
+    .benefit-icon {
+      font-size: 35px;
+      margin-bottom: 13px;
+    }
+
+    .benefit p {
+      color: var(--text);
+      font-size: 14px;
+      margin-top: 8px;
+    }
+
+    .contact {
+      background: var(--navy);
+      color: white;
+      text-align: center;
+      padding: 60px 20px;
+    }
+
+    .contact p {
+      color: #d3dfdf;
+      margin: 12px 0 22px;
+    }
+
+    footer {
+      background: #0c2028;
+      color: #c4d0d0;
+      padding: 23px;
+      text-align: center;
+      font-size: 13px;
+    }
+
+    #confirmation {
+      margin-top: 17px;
+      color: var(--green);
+      font-weight: bold;
+      font-size: 14px;
+    }
+
+    @media (max-width: 850px) {
+      .booking-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .destinations {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      nav {
+        gap: 12px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .navbar {
+        flex-wrap: wrap;
+        padding: 15px 0;
+      }
+
+      nav {
+        width: 100%;
+        justify-content: space-between;
+        font-size: 12px;
+      }
+
+      .nav-button {
+        padding: 10px;
+      }
+
+      .hero {
+        min-height: 490px;
+      }
+
+      .booking-grid, .destinations, .benefits {
+        grid-template-columns: 1fr;
+      }
+
+      .section {
+        padding: 65px 0;
+      }
+
+      .booking-card {
+        padding: 20px;
+      }
+
+      .section-heading h2 {
+        font-size: 27px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="container navbar">
+      <a class="logo" href="#accueil">MBOA<span>TRAVEL.</span></a>
+
+      <nav>
+        <a href="#accueil">Accueil</a>
+        <a href="#destinations">Destinations</a>
+        <a href="#avantages">Nos services</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <a href="#reservation" class="nav-button">Réserver</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="accueil">
+      <div class="container">
+        <div class="hero-content">
+          <span class="eyebrow">L'aventure commence ici</span>
+          <h1>Explorez le monde. Vivez vos plus belles expériences.</h1>
+          <p>
+            Découvrez des destinations exceptionnelles, profitez
+            de séjours inoubliables et préparez votre prochain voyage
+            en toute simplicité avec Mboa Travel.
+          </p>
+          <a href="#reservation" class="button">Planifier mon voyage ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="booking-section container" id="reservation">
+      <div class="booking-card">
+        <h2>✈ Planifiez votre prochaine escapade</h2>
+
+        <form id="bookingForm">
+          <div class="booking-grid">
+
+            <div>
+              <label for="destination">Destination</label>
+              <select id="destination" required>
+                <option value="">Choisir une destination</option>
+                <option value="Kribi">Kribi</option>
+                <option value="Limbe">Limbe</option>
+                <option value="Foumban">Foumban</option>
+                <option value="Yaoundé">Yaoundé</option>
+                <option value="Paris">Paris</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="departure">Date de départ</label>
+              <input type="date" id="departure" required>
+            </div>
+
+            <div>
+              <label for="travelers">Voyageurs</label>
+              <select id="travelers" required>
+                <option value="1">1 voyageur</option>
+                <option value="2" selected>2 voyageurs</option>
+                <option value="3">3 voyageurs</option>
+                <option value="4">4 voyageurs</option>
+                <option value="5">5 voyageurs</option>
+                <option value="6">6 voyageurs</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="duration">Durée du séjour</label>
+              <select id="duration" required>
+                <option value="2 jours">2 jours</option>
+                <option value="3 jours">3 jours</option>
+                <option value="5 jours">5 jours</option>
+                <option value="7 jours">7 jours</option>
+                <option value="14 jours">14 jours</option>
+              </select>
+            </div>
+
+            <button class="button" type="submit">Rechercher ↗</button>
+          </div>
+          <p id="confirmation" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+
+    <section class="section" id="destinations">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">Nos coups de cœur</span>
+          <h2>Explorez nos destinations</h2>
+          <p>Des lieux magnifiques pour créer des souvenirs inoubliables.</p>
+        </div>
+
+        <div class="destinations">
+
+          <article class="destination-card">
+            <img
+              src="https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=800&q=80"
+              alt="Paysage côtier et plage"
+            >
+            <div class="card-content">
+              <h3>Kribi</h3>
+              <p>Découvrez les plages, les paysages côtiers et les plaisirs de la mer.</p>
+              <button class="card-link" type="button" data-destination="Kribi">
+                Découvrir la destination →
+              </button>
+            </div>
+          </article>
+
+          <article class="destination-card">
+            <img
+              src="https://images.unsplash.com/photo-1473116763249-2faaef81ccda?auto=format&fit=crop&w=800&q=80"
+              alt="Paysage tropical verdoyant"
+            >
+            <div class="card-content">
+              <h3>Limbe</h3>
+              <p>Profitez d'une escapade entre nature, détente et découvertes.</p>
+              <button class="card-link" type="button" data-destination="Limbe">
+                Découvrir la destination →
+              </button>
+            </div>
+          </article>
+
+          <article class="destination-card">
+            <img
+              src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=800&q=80"
+              alt="Architecture et patrimoine"
+            >
+            <div class="card-content">
+              <h3>Foumban</h3>
+              <p>Partez à la découverte du patrimoine, de la culture et de l'histoire.</p>
+              <button class="card-link" type="button" data-destination="Foumban">
+                Découvrir la destination →
+              </button>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <section class="section why" id="avantages">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">Pourquoi nous choisir ?</span>
+          <h2>Voyagez en toute sérénité</h2>
+          <p>Une expérience simple et agréable à chaque étape.</p>
+        </div>
+
+        <div class="benefits">
+          <div class="benefit">
+            <div class="benefit-icon">🌍</div>
+            <h3>Destinations variées</h3>
+            <p>Un choix de destinations pour répondre à vos envies d'évasion.</p>
+          </div>
+
+          <div class="benefit">
+            <div class="benefit-icon">🧭</div>
+            <h3>Voyage organisé</h3>
+            <p>Préparez votre séjour en regroupant les informations essentielles.</p>
+          </div>
+
+          <div class="benefit">
+            <div class="benefit-icon">💚</div>
+            <h3>Expérience simplifiée</h3>
+            <p>Une interface claire pour préparer votre prochaine aventure.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="container">
+        <span class="eyebrow">Votre prochaine aventure vous attend</span>
+        <h2>Prêt à faire vos valises ?</h2>
+        <p>Choisissez votre destination et commencez à préparer votre voyage.</p>
+        <a href="#reservation" class="button">Commencer ma réservation</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © 2026 Mboa Travel — Projet académique de déploiement Web.
+    Tous droits réservés.
+  </footer>
+
+  <script>
+    const bookingForm = document.getElementById("bookingForm");
+    const confirmation = document.getElementById("confirmation");
+    const departure = document.getElementById("departure");
+    const destination = document.getElementById("destination");
+
+    // Empêcher la sélection d'une date passée.
+    const today = new Date();
+    const localToday = new Date(
+      today.getTime() - today.getTimezoneOffset() * 60000
+    ).toISOString().split("T")[0];
+
+    departure.min = localToday;
+
+    // Simuler une demande de réservation.
+    bookingForm.addEventListener("submit", function(event) {
+      event.preventDefault();
+
+      if (!bookingForm.checkValidity()) {
+        bookingForm.reportValidity();
+        return;
+      }
+
+      const place = destination.value;
+      const date = departure.value;
+      const people = document.getElementById("travelers").value;
+      const duration = document.getElementById("duration").value;
+
+      confirmation.textContent =
+        "Demande de démonstration préparée : " + place +
+        ", départ le " + date + ", " + people +
+        " voyageur(s), séjour de " + duration +
+        ". Aucune réservation réelle n'a été effectuée.";
+
+      bookingForm.reset();
+      departure.min = localToday;
+    });
+
+    // Préremplir la destination depuis les cartes.
+    document.querySelectorAll("[data-destination]").forEach(function(button) {
+      button.addEventListener("click", function() {
+        destination.value = button.dataset.destination;
+        document.getElementById("reservation").scrollIntoView({
+          behavior: "smooth"
+        });
+      });
+    });
+  </script>
+
+</body>
+</html>
