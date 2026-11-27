@@ -1,0 +1,14 @@
+index.html
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>TP Déploiement Web</title>
+</head>
+<body>
+
+    <h1>Bienvenue sur mon site Web</h1>
+    <p>Ce site est hébergé sur la plateforme Render.</p>
+
+</body>
+</html>
